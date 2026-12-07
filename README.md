@@ -6,6 +6,21 @@
 
 *Bridging the gap between Technical AI implementation and Regulatory Compliance. I transform regulatory requirements (EU AI Act, ISO 42001) into technical guardrails for Generative and Agentic AI systems.*
 
+## Start here
+
+The three public repositories to open first, all Apache-2.0:
+
+1. [RAG Security Validator](https://github.com/tshapedconsultant/rag-security-validator) — offline `evals/` harness and `DECISIONS.md`.
+2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent) — offline `evals/` harness and `DECISIONS.md`.
+3. [Predictive Responsible Maintenance](https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance) — offline SHA-256 evidence pack (`scripts/export_evidence_pack.py`).
+
+Real delivery and independent review are on the site, not in those repositories:
+
+- **Coco Mind** — production multi-agent CRM flow with Pydantic contracts, a closed tool allowlist and DLP, about 30% less preparation and drafting time than the prior process. [Case study](https://tshapedconsultant.com/#case-studies)
+- **JRS** — independent 24-record review of Decision Reconstruction Risk on the Justification Review Standard validation pilot. Phillip Wikes recommended the review on LinkedIn, 21 July 2026. [Case study](https://tshapedconsultant.com/#case-studies)
+
+TGI v1 (HR Copilot) is demonstrated on [tshapedconsultant.com](https://tshapedconsultant.com/#hr-copilot-case). It is not a public repository.
+
 ## Why T-Shaped Consulting / Por qué consultoría T-Shaped
 
 ### Why T-Shaped Consulting
@@ -143,21 +158,23 @@ Drawing insights from leading AI and business thought leaders:
 
 ## 📊 Featured Projects
 
-**1. Flagship — [Enterprise AI Risk Console](https://github.com/tshapedconsultant/enterprise-ai-risk)** — Enterprise AI Governance & Risk Control Layer for third-party AI vendor intake. Deterministic engine, not a chatbot.
+**1. [RAG Security Validator](https://github.com/tshapedconsultant/rag-security-validator)** — Heuristic gate for untrusted prompts and documents. Offline `evals/` harness and `DECISIONS.md`. Apache-2.0. Not a complete prompt-injection product.
+
+**2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent)** — LangGraph multi-agent system. The graph owns the flow; deterministic rules constrain read-only SQL. Offline `evals/` harness and `DECISIONS.md`. Apache-2.0.
+
+**3. [Predictive Responsible Maintenance](https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance)** — Industrial failure-prediction reference. Offline SHA-256 evidence pack. Apache-2.0. The public tree has no `evals/` directory and no `DECISIONS.md`. Not a live plant deployment.
+
+**4. Flagship — [Enterprise AI Risk Console](https://github.com/tshapedconsultant/enterprise-ai-risk)** — Enterprise AI Governance & Risk Control Layer for third-party AI vendor intake. Deterministic engine, not a chatbot. The local hash chain shows tampering; it is not WORM storage and the demo does not establish DORA conformity.
   - Deterministic triage from validated YAML profiles, tamper-evident hash-chained audit, dual external anchoring with Jira + optional Rekor/S3 Object Lock
   - Evidence-first: missing evidence never reduces residual risk; the rules engine sets score (1–5) and decision; LLM chat (if configured) only explains
   - Jira human gates: Epic + Legal / SecOps / AI Governance tasks; inbound HMAC webhooks close department approvals; `DecisionRecord` audit trail
   - FastAPI + vanilla console; CI test gate, evidence-pack artifacts, and a production deploy gate (Demo / PoC — not SSO/RBAC or tenant RLS)
 
-**2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent)** — LangGraph multi-agent system that turns plain-English questions into analysis via a Supervisor, Data Analyst, and Business Strategist. A rules-only decision engine routes the workflow (the LLM never picks the next node); a second SQL pipeline plans, validates, and executes read-only queries behind defense-in-depth guards, with LangSmith tracing for auditability.
+**5. [Porto Seguro Compliance Hub](https://github.com/tshapedconsultant/porto-seguro-compliance-hub)** — Production-oriented, vendor-agnostic Responsible AI reference architecture for highly regulated industries under the EU AI Act and Solvency II. EBM glass-box insurance-claim prediction with Polars, drift and fairness audits, JSON evidence packs, and a Streamlit Model Card for auditor due diligence.
 
-**3. [Porto Seguro Compliance Hub](https://github.com/tshapedconsultant/porto-seguro-compliance-hub)** — Production-oriented, vendor-agnostic Responsible AI reference architecture for highly regulated industries under the EU AI Act and Solvency II. EBM glass-box insurance-claim prediction with Polars, drift and fairness audits, JSON evidence packs, and a Streamlit Model Card for auditor due diligence.
+**6. [ADK Spanish Hotel Voice Assistant](https://github.com/tshapedconsultant/adk-spanish-hotel-voice-assistant)** — Spanish voice-and-text hotel booking assistant (Gemini, Flask, Redis) built as a reference for applying the OWASP Top 10 for Agentic Applications as architecture, not a bolt-on. Runs as a voice kiosk, CLI/chatbot, or webhook service, with confirmation-gated bookings so the agent does not take out-of-context actions.
 
-**4. [ADK Spanish Hotel Voice Assistant](https://github.com/tshapedconsultant/adk-spanish-hotel-voice-assistant)** — Spanish voice-and-text hotel booking assistant (Gemini, Flask, Redis) built as a reference for applying the OWASP Top 10 for Agentic Applications as architecture, not a bolt-on. Runs as a voice kiosk, CLI/chatbot, or webhook service, with confirmation-gated bookings so the agent does not take out-of-context actions.
-
-**5. [RAG Business Model Canvas Generator](https://github.com/tshapedconsultant/ragbmc_space)** — RAG system that answers business-model questions and generates Business Model Canvas artifacts anchored in a curated FAISS knowledge base. Generation is DB-first; web search is only a safety net to verify unsourced claims, not the primary source.
-
-**6. [Predictive Responsible Maintenance](https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance)** — End-to-end ML pipeline for industrial failure prediction with LIME/SHAP explainability, Kolmogorov–Smirnov drift detection, fairness analysis across machine types, and automated Responsible AI PDF reports plus a Streamlit monitoring dashboard.
+**7. [RAG Business Model Canvas Generator](https://github.com/tshapedconsultant/ragbmc_space)** — RAG system that answers business-model questions and generates Business Model Canvas artifacts anchored in a curated FAISS knowledge base. Generation is DB-first; web search is only a safety net to verify unsourced claims, not the primary source.
 
 - **[Pandas vs Polars Benchmark](https://github.com/tshapedconsultant/Pandas-VS-Polars-Benchmark)** - Statistically rigorous performance & reliability benchmark
   - Demonstrates significant performance improvement with comprehensive variance analysis
