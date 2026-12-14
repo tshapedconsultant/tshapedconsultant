@@ -11,7 +11,7 @@
 The three public repositories to open first, all Apache-2.0:
 
 1. [RAG Security Validator](https://github.com/tshapedconsultant/rag-security-validator) — offline `evals/` harness and `DECISIONS.md`.
-2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent) — offline `evals/` harness and `DECISIONS.md`.
+2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent) — run-scoped kill epoch, read-only SQL, offline `evals/` harness and `DECISIONS.md`.
 3. [Predictive Responsible Maintenance](https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance) — offline SHA-256 evidence pack (`scripts/export_evidence_pack.py`).
 
 Real delivery and independent review are on the site, not in those repositories:
@@ -160,7 +160,7 @@ Drawing insights from leading AI and business thought leaders:
 
 **1. [RAG Security Validator](https://github.com/tshapedconsultant/rag-security-validator)** — Heuristic gate for untrusted prompts and documents. Offline `evals/` harness and `DECISIONS.md`. Apache-2.0. Not a complete prompt-injection product.
 
-**2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent)** — LangGraph multi-agent system. The graph owns the flow; deterministic rules constrain read-only SQL. Offline `evals/` harness and `DECISIONS.md`. Apache-2.0.
+**2. [Enterprise Data Analyst Agent](https://github.com/tshapedconsultant/Enterprise-Data-Analyst-Agent)** — LangGraph multi-agent system. The graph owns the flow; deterministic rules constrain read-only SQL. A run keeps the epoch captured when it starts, so a later model call stops if the kill switch was engaged and released between stages. In-flight SQL is interrupted when that epoch moves. Redis releases its lock by comparing the owner token and deleting it in one operation. The audit log is append-only and is not tamper-evident. Offline `evals/` harness and `DECISIONS.md`. Apache-2.0.
 
 **3. [Predictive Responsible Maintenance](https://github.com/tshapedconsultant/Predictive-Responsible-Maintenance)** — Industrial failure-prediction reference. Offline SHA-256 evidence pack. Apache-2.0. The public tree has no `evals/` directory and no `DECISIONS.md`. Not a live plant deployment.
 
